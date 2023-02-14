@@ -20,6 +20,8 @@ import io.github.microsphere.util.StopWatch;
 import org.springframework.beans.PropertyValues;
 import org.springframework.beans.factory.support.RootBeanDefinition;
 
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Method;
 import java.util.StringJoiner;
 
 /**
@@ -39,6 +41,16 @@ public class BeanTimeStatistics implements BeanEventListener {
 
     @Override
     public void onBeforeBeanInstantiate(String beanName, RootBeanDefinition mergedBeanDefinition) {
+        stopWatch.start("instantiation." + beanName);
+    }
+
+    @Override
+    public void onBeforeBeanInstantiate(String beanName, RootBeanDefinition mergedBeanDefinition, Constructor<?> constructor, Object[] args) {
+        stopWatch.start("instantiation." + beanName);
+    }
+
+    @Override
+    public void onBeforeBeanInstantiate(String beanName, RootBeanDefinition mergedBeanDefinition, Object factoryBean, Method factoryMethod, Object[] args) {
         stopWatch.start("instantiation." + beanName);
     }
 
