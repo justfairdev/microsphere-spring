@@ -17,16 +17,16 @@
 package io.github.microsphere.spring.resilience4j.circuitbreaker.annotation;
 
 import io.github.microsphere.spring.resilience4j.circuitbreaker.event.CircuitBreakerApplicationEventPublisher;
-import io.github.microsphere.spring.resilience4j.circuitbreaker.event.CircuitBreakerEventConsumerRegistrar;
+import io.github.microsphere.spring.resilience4j.circuitbreaker.event.CircuitBreakerEventConsumerBeanRegistrar;
 import io.github.microsphere.spring.resilience4j.circuitbreaker.webmvc.CircuitBreakerHandlerInterceptor;
 import io.github.resilience4j.circuitbreaker.configure.CircuitBreakerConfiguration;
 import org.springframework.beans.factory.BeanClassLoaderAware;
 import org.springframework.beans.factory.support.BeanDefinitionRegistry;
 import org.springframework.context.annotation.ImportBeanDefinitionRegistrar;
 import org.springframework.core.type.AnnotationMetadata;
-import org.springframework.util.ClassUtils;
 
 import static io.github.microsphere.spring.util.BeanRegistrar.registerBeanDefinition;
+import static io.github.microsphere.util.ClassLoaderUtils.isPresent;
 
 /**
  * The {@link EnableCircuitBreaker} {@link ImportBeanDefinitionRegistrar} class
@@ -42,8 +42,8 @@ class EnableCircuitBreakerRegistrar implements ImportBeanDefinitionRegistrar, Be
     public void registerBeanDefinitions(AnnotationMetadata importingClassMetadata, BeanDefinitionRegistry registry) {
         registerBeanDefinition(registry, CircuitBreakerConfiguration.class);
         registerBeanDefinition(registry, CircuitBreakerApplicationEventPublisher.class);
-        registerBeanDefinition(registry, CircuitBreakerEventConsumerRegistrar.class);
-        if (ClassUtils.isPresent("org.springframework.web.servlet.HandlerInterceptor", classLoader)) {
+        registerBeanDefinition(registry, CircuitBreakerEventConsumerBeanRegistrar.class);
+        if (isPresent("org.springframework.web.servlet.HandlerInterceptor", classLoader)) {
             registerBeanDefinition(registry, CircuitBreakerHandlerInterceptor.class);
         }
     }

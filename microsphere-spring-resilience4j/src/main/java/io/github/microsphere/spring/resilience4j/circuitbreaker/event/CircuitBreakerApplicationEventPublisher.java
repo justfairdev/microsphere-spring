@@ -16,17 +16,11 @@
  */
 package io.github.microsphere.spring.resilience4j.circuitbreaker.event;
 
+import io.github.microsphere.spring.resilience4j.event.Resilience4jEventApplicationEventPublisher;
 import io.github.resilience4j.circuitbreaker.CircuitBreaker;
 import io.github.resilience4j.circuitbreaker.event.CircuitBreakerEvent;
 import io.github.resilience4j.core.EventConsumer;
-import io.github.resilience4j.core.registry.EntryAddedEvent;
-import io.github.resilience4j.core.registry.EntryRemovedEvent;
-import io.github.resilience4j.core.registry.EntryReplacedEvent;
-import io.github.resilience4j.core.registry.RegistryEventConsumer;
 import org.springframework.context.ApplicationEvent;
-import org.springframework.context.ApplicationEventPublisher;
-
-import java.util.function.Supplier;
 
 /**
  * An {@link EventConsumer} for {@link CircuitBreakerEvent} to publish the Spring {@link ApplicationEvent}
@@ -34,35 +28,5 @@ import java.util.function.Supplier;
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
-public class CircuitBreakerApplicationEventPublisher implements EventConsumer<CircuitBreakerEvent>, RegistryEventConsumer<CircuitBreaker> {
-
-    private final ApplicationEventPublisher applicationEventPublisher;
-
-    public CircuitBreakerApplicationEventPublisher(ApplicationEventPublisher applicationEventPublisher) {
-        this.applicationEventPublisher = applicationEventPublisher;
-    }
-
-    @Override
-    public void consumeEvent(CircuitBreakerEvent event) {
-        applicationEventPublisher.publishEvent(event);
-    }
-
-    @Override
-    public void onEntryAddedEvent(EntryAddedEvent<CircuitBreaker> entryAddedEvent) {
-        register(entryAddedEvent::getAddedEntry);
-    }
-
-    @Override
-    public void onEntryRemovedEvent(EntryRemovedEvent<CircuitBreaker> entryRemoveEvent) {
-    }
-
-    @Override
-    public void onEntryReplacedEvent(EntryReplacedEvent<CircuitBreaker> entryReplacedEvent) {
-        register(entryReplacedEvent::getNewEntry);
-    }
-
-    private void register(Supplier<CircuitBreaker> circuitBreakerSupplier) {
-        CircuitBreaker circuitBreaker = circuitBreakerSupplier.get();
-        circuitBreaker.getEventPublisher().onEvent(this::consumeEvent);
-    }
+public class CircuitBreakerApplicationEventPublisher extends Resilience4jEventApplicationEventPublisher<CircuitBreaker, CircuitBreakerEvent> {
 }
