@@ -19,7 +19,6 @@ package io.github.microsphere.spring.resilience4j.timelimiter.annotation;
 import io.github.microsphere.spring.resilience4j.timelimiter.event.TimeLimiterApplicationEventPublisher;
 import io.github.microsphere.spring.resilience4j.timelimiter.event.TimeLimiterEventConsumerBeanRegistrar;
 import io.github.resilience4j.timelimiter.configure.TimeLimiterConfiguration;
-import org.springframework.beans.factory.BeanClassLoaderAware;
 import org.springframework.beans.factory.support.BeanDefinitionRegistry;
 import org.springframework.context.annotation.ImportBeanDefinitionRegistrar;
 import org.springframework.core.type.AnnotationMetadata;
@@ -32,19 +31,12 @@ import static io.github.microsphere.spring.util.BeanRegistrar.registerBeanDefini
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
-class EnableTimeLimiterRegistrar implements ImportBeanDefinitionRegistrar, BeanClassLoaderAware {
-
-    private ClassLoader classLoader;
+class EnableTimeLimiterRegistrar implements ImportBeanDefinitionRegistrar {
 
     @Override
     public void registerBeanDefinitions(AnnotationMetadata importingClassMetadata, BeanDefinitionRegistry registry) {
         registerBeanDefinition(registry, TimeLimiterConfiguration.class);
         registerBeanDefinition(registry, TimeLimiterApplicationEventPublisher.class);
         registerBeanDefinition(registry, TimeLimiterEventConsumerBeanRegistrar.class);
-    }
-
-    @Override
-    public void setBeanClassLoader(ClassLoader classLoader) {
-        this.classLoader = classLoader;
     }
 }
