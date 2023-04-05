@@ -17,9 +17,9 @@
 package io.github.microsphere.spring.resilience4j.ratelimiter.annotation;
 
 import io.github.microsphere.spring.core.convert.annotation.EnableSpringConverterAdapter;
-import io.github.resilience4j.common.ratelimiter.configuration.RateLimiterConfigurationProperties;
 import io.github.resilience4j.ratelimiter.RateLimiter;
 import io.github.resilience4j.ratelimiter.RateLimiterRegistry;
+import io.github.resilience4j.ratelimiter.configure.RateLimiterConfigurationProperties;
 import io.github.resilience4j.ratelimiter.event.RateLimiterOnSuccessEvent;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -74,7 +74,7 @@ public class EnableRateLimiterTest {
     }
 
     @EventListener(RateLimiterOnSuccessEvent.class)
-    public void onBulkheadOnCallPermittedEvent(RateLimiterOnSuccessEvent event) {
+    public void onRateLimiterOnSuccessEvent(RateLimiterOnSuccessEvent event) {
         assertEquals("test", event.getRateLimiterName());
         assertEquals(SUCCESSFUL_ACQUIRE, event.getEventType());
     }
