@@ -37,6 +37,6 @@ import java.lang.annotation.Target;
 @Retention(RetentionPolicy.RUNTIME)
 @Documented
 @Inherited
-@Import(EnableSpringConverterAdapterConfiguration.class)
+@Import(EnableSpringConverterAdapterRegistrar.class)
 public @interface EnableSpringConverterAdapter {
 }
