@@ -44,6 +44,7 @@ import java.util.Map;
  * @see ImportBeanDefinitionRegistrar
  * @since 1.0.0
  */
+@Deprecated
 public class ZookeeperConfiguration implements ImportBeanDefinitionRegistrar, EnvironmentAware {
 
     private MutablePropertySources propertySources;

@@ -16,10 +16,14 @@
  */
 package io.github.microsphere.spring.config.zookeeper.annotation;
 
+import io.github.microsphere.spring.config.annotation.EnableConfig;
 import org.springframework.context.annotation.Import;
+import org.springframework.core.annotation.AliasFor;
+import org.springframework.core.env.PropertySource;
 
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
+import java.lang.annotation.Inherited;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
@@ -32,9 +36,59 @@ import java.lang.annotation.Target;
  */
 @Target({ElementType.TYPE, ElementType.ANNOTATION_TYPE})
 @Retention(RetentionPolicy.RUNTIME)
+@Inherited
 @Documented
-@Import(ZookeeperConfiguration.class)
+@EnableConfig
+@Import(EnableZookeeperConfigPropertySourceLoader.class)
 public @interface EnableZookeeperConfig {
+
+    /**
+     * The name of Zookeeper {@link PropertySource}
+     */
+    @AliasFor(annotation = EnableConfig.class, attribute = "name")
+    String name() default "";
+
+    /**
+     * It indicates the property source is auto-refreshed when the configuration is
+     * changed.
+     *
+     * @return default value is <code>true</code>
+     */
+    @AliasFor(annotation = EnableConfig.class, attribute = "autoRefreshed")
+    boolean autoRefreshed() default true;
+
+    /**
+     * Indicates current {@link PropertySource} is first order or not If specified ,
+     * {@link #before()} and {@link #after()} will be ignored, or last order.
+     *
+     * @return default value is <code>false</code>
+     */
+    @AliasFor(annotation = EnableConfig.class, attribute = "first")
+    boolean first() default false;
+
+    /**
+     * The relative order before specified {@link PropertySource}
+     * <p>
+     * If not specified , current {@link PropertySource} will be added last.
+     * <p>
+     * If {@link #first()} specified , current attribute will be ignored.
+     *
+     * @return the name of {@link PropertySource}, default value is the empty string
+     */
+    @AliasFor(annotation = EnableConfig.class, attribute = "before")
+    String before() default "";
+
+    /**
+     * The relative order after specified {@link PropertySource}
+     * <p>
+     * If not specified , current {@link PropertySource} will be added last.
+     * <p>
+     * If {@link #first()} specified , current attribute will be ignored.
+     *
+     * @return the name of {@link PropertySource}, default value is the empty string
+     */
+    @AliasFor(annotation = EnableConfig.class, attribute = "after")
+    String after() default "";
 
     /**
      * The string presenting connection to Zookeeper
