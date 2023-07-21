@@ -26,7 +26,7 @@ import java.util.List;
 import static io.microsphere.spring.web.rule.WebRequestHeaderExpression.parseExpressions;
 
 /**
- * {@link HttpRequest} Headers {@link WebRequestRule}
+ * {@link NativeWebRequest WebRequest} Headers {@link WebRequestRule}
  * <p>
  * A logical conjunction ({@code ' && '}) request condition that matches a request against
  * a set of header expressions with syntax defined in {@link RequestMapping#headers()}.
