@@ -18,33 +18,39 @@ package io.microsphere.spring.web.servlet;
 
 import io.microsphere.spring.web.metadata.WebEndpointMapping;
 import io.microsphere.spring.web.metadata.WebEndpointMappingFactory;
-import org.springframework.util.CollectionUtils;
 
+import javax.servlet.Servlet;
 import javax.servlet.ServletContext;
 import javax.servlet.ServletRegistration;
-import java.util.Collection;
-
-import static io.microsphere.spring.web.metadata.WebEndpointMapping.of;
 
 /**
- * {@link WebEndpointMappingFactory} from {@link ServletRegistration}
+ * {@link WebEndpointMappingFactory} from {@link Servlet}
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
- * @see ServletContext
+ * @see Servlet
  * @see ServletRegistration
+ * @see ServletContext
  * @since 1.0.0
  */
-public class ServletWebEndpointMappingFactory implements WebEndpointMappingFactory<ServletRegistration> {
+public class ServletWebEndpointMappingFactory implements WebEndpointMappingFactory<Servlet> {
+
+    private final ServletContext servletContext;
+
+    private final ServletRegistrationWebEndpointMappingFactory delegate;
+
+    public ServletWebEndpointMappingFactory(ServletContext servletContext) {
+        this.servletContext = servletContext;
+        this.delegate = ServletRegistrationWebEndpointMappingFactory.INSTANCE;
+    }
 
     @Override
-    public <T> WebEndpointMapping<T> create(ServletRegistration registration) {
-        String servletName = registration.getName();
-        Collection<String> mappings = registration.getMappings();
-        if (CollectionUtils.isEmpty(mappings)) {
-            // No Mapping ?
+    public <T> WebEndpointMapping<T> create(Servlet servlet) {
+        String servletName = servlet.getServletConfig().getServletName();
+        ServletRegistration registration = servletContext.getServletRegistration(servletName);
+        if (registration == null) {
+            // No Mapping for Servlet?
             return null;
         }
-        return of(servletName, mappings)
-                .build();
+        return delegate.create(registration);
     }
 }
