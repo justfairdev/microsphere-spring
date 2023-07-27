@@ -26,7 +26,7 @@ import org.springframework.web.method.HandlerMethod;
  * @see HandlerMethod
  * @since 1.0.0
  */
-public abstract class HandlerMethodMetadata<M> extends HandlerMetadata<HandlerMethod, M> {
+public class HandlerMethodMetadata<M> extends HandlerMetadata<HandlerMethod, M> {
 
     public HandlerMethodMetadata(HandlerMethod handlerMethod, M metadata) {
         super(handlerMethod, metadata);

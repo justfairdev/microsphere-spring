@@ -19,13 +19,15 @@ package io.microsphere.spring.web.metadata;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.util.ClassUtils;
 
+import java.util.Optional;
+
 /**
  * The {@link WebEndpointMappingFactory} class based on Jackson2 for JSON
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
-public class Jackson2WebEndpointMappingFactory implements WebEndpointMappingFactory<String> {
+public class Jackson2WebEndpointMappingFactory extends AbstractWebEndpointMappingFactory<String> {
 
     private static final String OBJECT_MAPPER_CLASS_NAME = "com.fasterxml.jackson.databind.ObjectMapper";
 
@@ -39,14 +41,10 @@ public class Jackson2WebEndpointMappingFactory implements WebEndpointMappingFact
     }
 
     @Override
-    public WebEndpointMapping create(String source) {
-        WebEndpointMapping descriptor = null;
-        try {
-            ObjectMapper objectMapper = new ObjectMapper();
-            descriptor = objectMapper.readValue(source, WebEndpointMapping.class);
-        } catch (Throwable e) {
-            throw new RuntimeException(e);
-        }
-        return descriptor;
+    protected WebEndpointMapping<String> doCreate(String source) throws Throwable {
+        WebEndpointMapping mapping = null;
+        ObjectMapper objectMapper = new ObjectMapper();
+        mapping = objectMapper.readValue(source, WebEndpointMapping.class);
+        return mapping;
     }
 }
