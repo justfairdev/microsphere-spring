@@ -21,11 +21,11 @@ import org.springframework.core.ResolvableType;
 /**
  * {@link RequestMappingMetadata} Factory
  *
- * @param <S> the type of source
+ * @param <E> the type of source
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
-public interface RequestMappingMetadataFactory<S> {
+public interface RequestMappingMetadataFactory<E> {
 
     default Class<?> getSourceType() {
         return ResolvableType.forClass(this.getClass())
@@ -33,5 +33,5 @@ public interface RequestMappingMetadataFactory<S> {
                 .resolveGeneric(0);
     }
 
-    RequestMappingMetadata create(S source);
+    RequestMappingMetadata create(E source);
 }
