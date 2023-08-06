@@ -59,7 +59,7 @@ public class InterceptingApplicationEventMulticasterTest {
     @Bean
     public static ApplicationListenerInterceptor applicationListenerInterceptor() {
         return ((listener, event, chain) -> {
-            chain.doIntercept(listener, event);
+            chain.intercept(listener, event);
         });
     }
 

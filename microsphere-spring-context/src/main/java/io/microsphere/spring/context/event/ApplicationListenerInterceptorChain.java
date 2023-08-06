@@ -34,5 +34,5 @@ public interface ApplicationListenerInterceptorChain {
      * @param applicationListener {@link ApplicationListener}
      * @param event               {@link ApplicationEvent}
      */
-    void doIntercept(ApplicationListener<?> applicationListener, ApplicationEvent event);
+    void intercept(ApplicationListener<?> applicationListener, ApplicationEvent event);
 }
