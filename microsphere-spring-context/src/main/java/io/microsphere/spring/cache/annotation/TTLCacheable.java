@@ -92,11 +92,9 @@ public @interface TTLCacheable {
     String keyGenerator() default "";
 
     /**
-     * The bean names of the custom {@link org.springframework.cache.CacheManager} to use to
-     * create a default {@link org.springframework.cache.interceptor.CacheResolver} if none
-     * is set already.
+     * The bean names of the custom {@link org.springframework.cache.CacheManager}
      */
-    String[] cacheManagerBeanNames() default {};
+    String[] cacheManagers() default {};
 
     /**
      * Spring Expression Language (SpEL) expression used for making the method
@@ -165,7 +163,13 @@ public @interface TTLCacheable {
     @AliasFor(annotation = Cacheable.class)
     boolean sync() default false;
 
+    /**
+     * The expire time for cacheable entry
+     */
     long expire();
 
+    /**
+     * The {@link TimeUnit timeunit} of expire
+     */
     TimeUnit timeUnit() default TimeUnit.MILLISECONDS;
 }
