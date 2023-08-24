@@ -17,11 +17,7 @@
 package io.microsphere.spring.cache.annotation;
 
 import io.microsphere.spring.cache.intereptor.TTLCacheResolver;
-import org.springframework.beans.factory.ObjectProvider;
-import org.springframework.cache.CacheManager;
 import org.springframework.context.annotation.Bean;
-
-import java.util.Map;
 
 /**
  * TTL Caching Configuration
@@ -29,10 +25,10 @@ import java.util.Map;
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
-public class TTLCachingConfiguration {
+class TTLCachingConfiguration {
 
     @Bean(name = TTLCacheResolver.BEAN_NAME)
-    public TTLCacheResolver ttlCacheResolver(ObjectProvider<Map<String, CacheManager>> cacheManagerProvider) {
-        return new TTLCacheResolver(cacheManagerProvider);
+    public TTLCacheResolver ttlCacheResolver() {
+        return new TTLCacheResolver();
     }
 }
