@@ -16,16 +16,20 @@
  */
 package io.microsphere.spring.webmvc.annotation;
 
+import io.microsphere.spring.web.annotation.EnableWebExtension;
 import io.microsphere.spring.web.event.EventPublishingHandlerMethodInterceptor;
+import io.microsphere.spring.web.event.HandlerMethodArgumentsResolvedEvent;
 import io.microsphere.spring.web.metadata.WebEndpointMappingsReadyEvent;
+import io.microsphere.spring.web.method.support.HandlerMethodArgumentInterceptor;
+import io.microsphere.spring.web.method.support.HandlerMethodInterceptor;
 import io.microsphere.spring.webmvc.advice.StoringRequestBodyArgumentAdvice;
 import io.microsphere.spring.webmvc.config.HandlerInterceptorWebMvcConfigurer;
 import io.microsphere.spring.webmvc.event.EventPublishingWebMvcListener;
 import io.microsphere.spring.webmvc.event.WebMvcEventPublisher;
 import io.microsphere.spring.webmvc.metadata.RequestMappingMetadataReadyEvent;
-import io.microsphere.spring.web.event.HandlerMethodArgumentsResolvedEvent;
 import org.springframework.context.annotation.Import;
 import org.springframework.core.MethodParameter;
+import org.springframework.core.annotation.AliasFor;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.method.HandlerMethod;
@@ -52,7 +56,20 @@ import java.lang.annotation.Target;
 @Target(ElementType.TYPE)
 @Documented
 @Import(WebMvcExtensionBeanDefinitionRegistrar.class)
+@EnableWebExtension
 public @interface EnableWebMvcExtension {
+
+    /**
+     * Indicate whether Spring Web {@link HandlerMethod} should be intercepted.
+     * If <code>true</code>, {@link HandlerMethodArgumentInterceptor} and {@link HandlerMethodInterceptor} beans
+     * will be initialized and then be invoked around {@link HandlerMethod} being executed.
+     *
+     * @return <code>true</code> as default
+     * @see HandlerMethodArgumentInterceptor
+     * @see HandlerMethodInterceptor
+     */
+    @AliasFor(annotation = EnableWebExtension.class)
+    boolean interceptHandlerMethods() default true;
 
     /**
      * Indicate whether {@link WebMvcEventPublisher} publishes the Spring WebMVC extension events :
@@ -70,6 +87,7 @@ public @interface EnableWebMvcExtension {
      * @see WebEndpointMappingsReadyEvent
      * @see HandlerMethodArgumentsResolvedEvent
      */
+    @AliasFor(annotation = EnableWebExtension.class)
     boolean publishEvents() default true;
 
     /**
