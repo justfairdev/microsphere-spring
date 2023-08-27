@@ -16,7 +16,7 @@
  */
 package io.microsphere.spring.web.event;
 
-import io.microsphere.spring.web.bind.annotation.RequestMappingMetadata;
+import io.microsphere.spring.web.metadata.RequestMappingMetadata;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.event.ApplicationContextEvent;
 import org.springframework.web.method.HandlerMethod;
